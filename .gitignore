@@ -28,4 +28,5 @@ __pycache__/
 *.pyc
 
 # Secrets
-.env
+.envMain_App/data.db
+Main_App/data.db
