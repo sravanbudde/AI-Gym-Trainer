@@ -30,3 +30,6 @@ __pycache__/
 # Secrets
 .envMain_App/data.db
 Main_App/data.db
+
+LandingPage/IMGs/
+LandingPage/videos/
