@@ -1,147 +1,71 @@
-# AI Gym Trainer 🏋️
+# AI Gym Trainer
 
-An AI-powered fitness application designed to help users perform exercises with real-time pose detection, workout tracking, and intelligent coaching.
+A Streamlit app that tracks exercises through a webcam, counts repetitions and gives spoken coaching feedback.
 
-## About the Project
-
-I worked on customizing, configuring, testing, and preparing this AI Gym Trainer application for deployment. The project combines computer vision, artificial intelligence, and web technologies to provide an interactive workout experience.
+**Live app:** https://ai-gym-trainer-gjaafwhwskdixjyerzhpnm.streamlit.app/  
+**Landing page:** https://ai-gym-trainer-landingpage.vercel.app/
 
 ## Features
 
-- **Real-Time Pose Detection:** Detects human body movements using a webcam.
-- **Exercise Recognition:** Tracks multiple workout exercises.
-- **Repetition Counting:** Monitors exercise repetitions.
-- **Workout Tracking:** Records workout metrics and exercise progress.
-- **AI Fitness Coaching:** Provides intelligent workout guidance using the Groq API.
-- **Voice Feedback:** Provides audio feedback using text-to-speech.
-- **User Authentication:** Includes a login interface.
-- **Database Integration:** Stores workout-related information using SQLite.
+- Real-time pose detection with MediaPipe
+- Squats, push-ups, biceps curls, shoulder press and lunges
+- Workout plan with target sets and reps
+- Live joint angles, form status and rep counts
+- Workout history grouped by exercise and date
+- Coaching text from the Groq API, spoken with gTTS
+- Workout records stored in SQLite
 
-## Supported Exercises
+## How It Works
 
-- Bicep Curls
-- Lunges
-- Push-ups
-- Shoulder Press
-- Squats
+MediaPipe finds body landmarks in each frame. Each exercise has a detector that calculates joint angles and counts a repetition when the angle crosses its thresholds, for example a squat below 100° followed by standing at 160° or more. Form issues are sent to the coach at most once every 5 seconds.
 
-## Technologies Used
+## Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| Python | Application development |
-| Streamlit | Web application interface |
-| MediaPipe | Pose detection |
-| OpenCV | Computer vision |
-| Streamlit WebRTC | Webcam integration |
-| Groq API | AI-powered coaching |
-| gTTS | Voice feedback |
-| SQLite | Database management |
-| HTML & CSS | Landing page and styling |
+Python, Streamlit, streamlit-webrtc, MediaPipe, OpenCV, Groq API, gTTS, SQLite
 
 ## Project Structure
 
 ```text
-AI Gym Trainer/
-│
-├── LandingPage/
-│   ├── index.html
-│   ├── style.css
-│   └── fonts/
-│
-├── Main App/
-│   ├── core/
-│   ├── detectors/
-│   ├── ml_models/
-│   ├── pages/
-│   ├── services/
-│   │   ├── auth/
-│   │   ├── coaching/
-│   │   ├── config/
-│   │   ├── persistence/
-│   │   ├── state/
-│   │   ├── tracking/
-│   │   ├── ui/
-│   │   └── vision/
-│   ├── static/
-│   ├── main.py
-│   ├── requirements.txt
-│   └── packages.txt
-│
-├── .gitignore
-└── README.md
+LandingPage/    # static landing page
+Main_App/
+├── core/       # base exercise logic
+├── detectors/  # one detector per exercise
+├── ml_models/  # MediaPipe pose model
+├── services/   # auth, coaching, vision, storage, UI
+└── main.py
 ```
 
-## Installation and Setup
-
-### 1. Clone the Repository
+## Setup
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd "AI Gym Trainer"
-```
-
-### 2. Create a Virtual Environment
-
-```bash
+git clone https://github.com/sravanbudde/AI-Gym-Trainer.git
+cd AI-Gym-Trainer/Main_App
 python3.11 -m venv .venv
-```
-
-Activate it:
-
-**macOS/Linux**
-```bash
-source .venv/bin/activate
-```
-
-### 3. Install Dependencies
-
-```bash
-cd "Main App"
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 4. Configure API Key
-
-Create a `.env` file inside the `Main App` directory.
+Create `Main_App/.env`:
 
 ```env
 GROQ_API_KEY=your_groq_api_key
 ```
 
-Keep API keys private. Never upload `.env` to GitHub.
-
-### 5. Run the Application
+### Run
 
 ```bash
-python -m streamlit run main.py
+streamlit run main.py
 ```
-
-The application will open in your browser.
-
-## Deployment
-
-The application is prepared for deployment using Streamlit Community Cloud.
-
-Required configuration:
-- Python dependencies from `requirements.txt`
-- System dependencies from `packages.txt`
-- Groq API key configured through Streamlit Secrets
 
 ## My Work
 
-My work on this project includes:
-- Setting up the Python development environment.
-- Resolving dependency compatibility issues.
-- Configuring MediaPipe and computer vision dependencies.
-- Integrating and configuring Groq API access.
-- Testing the application locally.
-- Preparing the project for GitHub and cloud deployment.
+Built as a learning project. My work includes:
 
-## Future Improvements
+- Setting up the development environment and resolving dependency conflicts
+- Configuring MediaPipe and computer vision dependencies
+- Integrating and configuring Groq API access
+- Testing locally and preparing for deployment
 
-- Add more exercise categories.
-- Improve pose detection accuracy.
-- Introduce personalized workout recommendations.
-- Add workout history and progress visualizations.
-- Improve mobile responsiveness.
+## Author
+
+**Sravan Kumar Budde** – [@sravanbudde](https://github.com/sravanbudde)
